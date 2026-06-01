@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Gemmologique — Expertise Indépendante Paris</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --noir: #0e0d0b;
+  --creme: #f5f0e8;
+  --or: #a8832a;
+  --or-clair: #c9a84c;
+  --pierre: #6b8a96;
+  --gris: #8a8278;
+  --gris-clair: #d4cfc6;
+  --fond-section: #f0ebe0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--creme);
+  color: var(--noir);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gris-clair);
+}
+.nav-logo {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--noir);
+}
+.nav-logo span { color: var(--or); font-style: italic; }
+.nav-cta {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--or);
+  text-decoration: none;
+  border-bottom: 1px solid var(--or);
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.6; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s 0.2s ease forwards;
+}
+
+.hero-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(42px, 4.5vw, 64px);
+  line-height: 1.1;
+  font-weight: 400;
+  color: var(--noir);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 1s 0.4s ease forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--or);
+}
+
+.hero-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #4a4540;
+  max-width: 440px;
+  margin-bottom: 48px;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeUp 1s 0.6s ease forwards;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  opacity: 0;
+  animation: fadeUp 1s 0.8s ease forwards;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--noir);
+  color: var(--creme);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-primary:hover {
+  background: var(--or);
+  color: white;
+}
+
+.btn-secondary {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gris);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gris-clair);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-secondary:hover { color: var(--or); border-color: var(--or); }
+
+.hero-right {
+  position: relative;
+  background: var(--noir);
+  overflow: hidden;
+}
+
+/* Gem illustration */
+.gem-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 40% 35%, #1a3a4a 0%, #0a1820 60%, #050c12 100%);
+}
+.gem-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(100,160,200,0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 75%, rgba(40,80,120,0.2) 0%, transparent 50%);
+}
+
+.gem-svg-wrap {
+  position: relative;
+  z-index: 2;
+  width: 55%;
+  max-width: 320px;
+  opacity: 0;
+  animation: fadeIn 1.5s 1s ease forwards;
+}
+
+.hero-right-text {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+  right: 48px;
+  z-index: 3;
+  opacity: 0;
+  animation: fadeUp 1s 1.2s ease forwards;
+}
+.hero-right-text p {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(200,215,225,0.5);
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+
+/* vertical rule */
+.v-rule {
+  position: absolute;
+  left: 50%;
+  top: 80px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gris-clair) 20%, var(--gris-clair) 80%, transparent);
+  z-index: 3;
+}
+
+/* ── PROBLEM SECTION ── */
+.problem {
+  background: var(--noir);
+  color: var(--creme);
+  padding: 120px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.problem::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--or), transparent);
+}
+
+.problem-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.problem-label {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--or);
+  padding-top: 8px;
+  position: sticky;
+  top: 120px;
+}
+
+.problem-content {}
+
+.problem-intro {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--creme);
+  margin-bottom: 48px;
+}
+.problem-intro em { font-style: italic; color: var(--or-clair); }
+
+.problem-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.problem-point {
+  padding: 28px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.problem-point:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+.point-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 12px;
+  color: var(--or);
+  padding-top: 3px;
+}
+.point-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(245,240,232,0.75);
+}
+.point-text strong {
+  color: var(--creme);
+  font-weight: 400;
+}
+
+/* ── DELIVERABLE ── */
+.deliverable {
+  padding: 120px 60px;
+  background: var(--fond-section);
+  position: relative;
+}
+
+.deliverable-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 72px;
+  align-items: end;
+}
+
+.section-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.2;
+  font-weight: 400;
+}
+.section-title em { font-style: italic; color: var(--or); }
+
+.section-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #5a5248;
+  font-style: italic;
+  align-self: end;
+}
+
+.deliverable-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--gris-clair);
+}
+
+.deliverable-item {
+  background: var(--creme);
+  padding: 36px 32px;
+  position: relative;
+  transition: background 0.3s;
+}
+.deliverable-item:hover { background: white; }
+
+.deliverable-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 32px; right: 32px;
+  height: 2px;
+  background: transparent;
+  transition: background 0.3s;
+}
+.deliverable-item:hover::before { background: var(--or); }
+
+.di-icon {
+  font-size: 22px;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+.di-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.di-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--gris);
+}
+
+/* ── OFFRES ── */
+.offres {
+  padding: 120px 60px;
+  background: var(--creme);
+}
+
+.offres-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.offres-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.offres-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.offre-card {
+  border: 1px solid var(--gris-clair);
+  padding: 40px 32px;
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  background: var(--creme);
+}
+.offre-card:hover {
+  border-color: var(--or);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+.offre-card.featured {
+  border-color: var(--or);
+  background: var(--noir);
+  color: var(--creme);
+}
+.offre-card.featured .offre-desc,
+.offre-card.featured .offre-includes li {
+  color: rgba(245,240,232,0.65);
+}
+.offre-card.featured .offre-includes li::before { color: var(--or-clair); }
+.offre-card.featured .offre-divider { background: rgba(255,255,255,0.1); }
+
+.featured-tag {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--or);
+  color: white;
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  white-space: nowrap;
+}
+
+.offre-tier {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 12px;
+}
+
+.offre-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.offre-scope {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gris);
+  margin-bottom: 20px;
+}
+.offre-card.featured .offre-scope { color: rgba(245,240,232,0.4); }
+
+.offre-divider {
+  height: 1px;
+  background: var(--gris-clair);
+  margin-bottom: 20px;
+}
+
+.offre-price {
+  font-family: 'EB Garamond', serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.offre-price small {
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  color: var(--gris);
+}
+.offre-card.featured .offre-price small { color: rgba(245,240,232,0.4); }
+
+.offre-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--gris);
+  margin: 20px 0 24px;
+}
+
+.offre-includes {
+  list-style: none;
+  margin-bottom: 32px;
+}
+.offre-includes li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5a5248;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.offre-card.featured .offre-includes li { border-color: rgba(255,255,255,0.06); }
+.offre-includes li::before {
+  content: '✦';
+  color: var(--or);
+  font-size: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.offre-btn {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1px solid var(--gris-clair);
+  color: var(--noir);
+}
+.offre-btn:hover {
+  background: var(--noir);
+  color: var(--creme);
+  border-color: var(--noir);
+}
+.offre-card.featured .offre-btn {
+  background: var(--or);
+  border-color: var(--or);
+  color: white;
+}
+.offre-card.featured .offre-btn:hover {
+  background: var(--or-clair);
+  border-color: var(--or-clair);
+}
+
+/* ── PROCESS ── */
+.process {
+  background: var(--noir);
+  color: var(--creme);
+  padding: 120px 60px;
+  position: relative;
+}
+
+.process::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--or), transparent);
+}
+
+.process-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.process-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.process-header .section-title { color: var(--creme); }
+.process-header .section-eyebrow { color: var(--or); }
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+.process-step {
+  padding: 0 24px;
+  text-align: center;
+  position: relative;
+}
+
+.step-num {
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(168,131,42,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  color: var(--or);
+  background: var(--noir);
+  position: relative;
+  z-index: 1;
+}
+
+.step-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: var(--creme);
+}
+.step-desc {
+  font-size: 12px;
+  line-height: 1.75;
+  color: rgba(245,240,232,0.5);
+}
+
+/* ── FAQ ── */
+.faq {
+  padding: 120px 60px;
+  background: var(--fond-section);
+}
+
+.faq-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.faq-item {
+  border-top: 1px solid var(--gris-clair);
+  padding: 32px 0;
+}
+.faq-item:last-child { border-bottom: 1px solid var(--gris-clair); }
+
+.faq-q {
+  font-family: 'EB Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+}
+.faq-q::after {
+  content: '+';
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  color: var(--or);
+  font-weight: 200;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+.faq-a {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #5a5248;
+  font-style: italic;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.faq-item.open .faq-a { max-height: 300px; }
+
+/* ── CTA FINAL ── */
+.cta-final {
+  padding: 120px 60px;
+  background: var(--creme);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: 'AUDIT';
+  position: absolute;
+  font-family: 'EB Garamond', serif;
+  font-size: 280px;
+  font-weight: 400;
+  color: rgba(0,0,0,0.025);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.2;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+.cta-title em { font-style: italic; color: var(--or); }
+
+.cta-sub {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--gris);
+  margin-bottom: 48px;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cta-email {
+  font-family: 'EB Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--or);
+  text-decoration: none;
+  border-bottom: 1px solid var(--or-clair);
+  padding-bottom: 4px;
+  transition: opacity 0.2s;
+}
+.cta-email:hover { opacity: 0.7; }
+.cta-note {
+  font-size: 11px;
+  color: var(--gris);
+  letter-spacing: 0.1em;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--noir);
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-brand {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  color: rgba(245,240,232,0.4);
+}
+.footer-brand span { color: var(--or); font-style: italic; }
+
+.footer-note {
+  font-size: 10px;
+  color: rgba(245,240,232,0.25);
+  letter-spacing: 0.1em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { height: 400px; }
+  .v-rule { display: none; }
+  .hero-left { padding: 60px 24px; }
+  .problem-inner { grid-template-columns: 1fr; gap: 32px; }
+  .problem-label { position: static; }
+  .problem, .deliverable, .offres, .process, .faq, .cta-final { padding: 80px 24px; }
+  .section-header { grid-template-columns: 1fr; gap: 24px; }
+  .deliverable-grid { grid-template-columns: 1fr; }
+  .offres-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .process-steps::before { display: none; }
+  footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Limpide</div>
+  <a href="#contact" class="nav-cta">Prendre contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="v-rule"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Expertise gemmologique indépendante · Paris</div>
+    <h1 class="hero-title">Votre stock de pierres<br>vaut <em>plus</em><br>que vous ne croyez.</h1>
+    <p class="hero-subtitle">
+      La plupart des revendeurs et antiquaires parisiens possèdent des collections dont la valeur réelle n'a jamais été établie avec précision. C'est une opportunité qui dort.
+    </p>
+    <div class="hero-actions">
+      <a href="#offres" class="btn-primary">Voir les formules</a>
+      <a href="#comment" class="btn-secondary">Comment ça fonctionne</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="gem-bg">
+      <div class="gem-svg-wrap">
+        <svg viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Oval cut gem -->
+          <ellipse cx="150" cy="170" rx="110" ry="130" fill="none"/>
+          <!-- Crown top -->
+          <polygon points="150,40 230,90 255,155 150,138 45,155 70,90" fill="rgba(80,150,200,0.18)" stroke="rgba(120,190,230,0.5)" stroke-width="1"/>
+          <!-- Table -->
+          <polygon points="150,62 210,100 225,140 150,125 75,140 90,100" fill="rgba(140,210,240,0.28)" stroke="rgba(180,225,245,0.6)" stroke-width="0.8"/>
+          <!-- Pavilion -->
+          <polygon points="150,138 255,155 235,230 150,298 65,230 45,155" fill="rgba(20,55,90,0.55)" stroke="rgba(60,130,180,0.4)" stroke-width="1"/>
+          <!-- Pavilion facets -->
+          <line x1="150" y1="138" x2="150" y2="298" stroke="rgba(80,160,210,0.25)" stroke-width="0.8"/>
+          <line x1="150" y1="138" x2="235" y2="230" stroke="rgba(80,160,210,0.25)" stroke-width="0.8"/>
+          <line x1="150" y1="138" x2="65" y2="230" stroke="rgba(80,160,210,0.25)" stroke-width="0.8"/>
+          <line x1="150" y1="138" x2="255" y2="155" stroke="rgba(80,160,210,0.15)" stroke-width="0.8"/>
+          <line x1="150" y1="138" x2="45" y2="155" stroke="rgba(80,160,210,0.15)" stroke-width="0.8"/>
+          <!-- Crown facets -->
+          <line x1="150" y1="62" x2="150" y2="138" stroke="rgba(180,225,245,0.3)" stroke-width="0.8"/>
+          <line x1="150" y1="62" x2="225" y2="140" stroke="rgba(180,225,245,0.2)" stroke-width="0.8"/>
+          <line x1="150" y1="62" x2="75" y2="140" stroke="rgba(180,225,245,0.2)" stroke-width="0.8"/>
+          <!-- Highlight -->
+          <ellipse cx="118" cy="95" rx="22" ry="11" fill="rgba(255,255,255,0.14)" transform="rotate(-25,118,95)"/>
+          <ellipse cx="105" cy="82" rx="8" ry="4" fill="rgba(255,255,255,0.22)" transform="rotate(-25,105,82)"/>
+          <!-- Outer glow ring -->
+          <ellipse cx="150" cy="170" rx="112" ry="132" stroke="rgba(100,160,210,0.12)" stroke-width="2" fill="none"/>
+          <ellipse cx="150" cy="170" rx="118" ry="138" stroke="rgba(100,160,210,0.06)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-right-text">
+      <p>Analyse sur site · Paris & Île-de-France<br>Matériel gemmologique professionnel<br>Rapport remis sous 72 heures</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="problem-inner">
+    <div class="problem-label">Le problème</div>
+    <div class="problem-content">
+      <p class="problem-intro">
+        Un stock non identifié est un stock <em>sous-vendu.</em><br>Parfois de façon significative.
+      </p>
+      <div class="problem-points">
+        <div class="problem-point reveal">
+          <div class="point-num">01</div>
+          <div class="point-text">
+            <strong>Vous avez hérité ou acquis des pierres sans documentation.</strong> Leur origine, leur traitement, leur vraie catégorie gemmologique restent incertains. Vous vendez au jugé — ou vous ne vendez pas.
+          </div>
+        </div>
+        <div class="problem-point reveal">
+          <div class="point-num">02</div>
+          <div class="point-text">
+            <strong>Vous n'avez pas de discours produit structuré.</strong> Un acheteur averti pose trois questions techniques et la conversation s'arrête. La méfiance s'installe. La vente échoue.
+          </div>
+        </div>
+        <div class="problem-point reveal">
+          <div class="point-num">03</div>
+          <div class="point-text">
+            <strong>Vous ignorez par quel canal vendre chaque pièce.</strong> Wholesale, retail, enchères, particuliers — chaque circuit a ses règles, ses prix, ses acheteurs. Le mauvais choix peut diviser la valeur par deux.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLE -->
+<section class="deliverable" id="comment">
+  <div class="deliverable-inner">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Ce que vous recevez</div>
+        <h2 class="section-title">Un livrable complet,<br><em>prêt à l'emploi.</em></h2>
+      </div>
+      <p class="section-desc">
+        Je me déplace avec mon matériel dans vos locaux. Vous ne vous séparez pas de votre stock. L'analyse est réalisée devant vous, en toute transparence.
+      </p>
+    </div>
+    <div class="deliverable-grid">
+      <div class="deliverable-item reveal">
+        <div class="di-icon">◈</div>
+        <div class="di-title">Identification gemmologique</div>
+        <div class="di-desc">Espèce, variété, indice de réfraction, densité, fluorescence, pureté. Chaque pierre documentée selon les standards internationaux.</div>
+      </div>
+      <div class="deliverable-item reveal">
+        <div class="di-icon">◎</div>
+        <div class="di-title">Valorisation marché</div>
+        <div class="di-desc">Trois scénarios de prix : wholesale, retail, enchères. Fourchettes actualisées au marché parisien et international 2026.</div>
+      </div>
+      <div class="deliverable-item reveal">
+        <div class="di-icon">◇</div>
+        <div class="di-title">Stratégie de vente</div>
+        <div class="di-desc">Pour chaque pièce : quel canal, quel acheteur type, quel délai réaliste. Pas de généralités — des recommandations opérationnelles.</div>
+      </div>
+      <div class="deliverable-item reveal">
+        <div class="di-icon">✦</div>
+        <div class="di-title">Fiches produit rédigées</div>
+        <div class="di-desc">Trois versions par pierre : description boutique, accroche Instagram, notice catalogue vente. Immédiatement utilisables.</div>
+      </div>
+      <div class="deliverable-item reveal">
+        <div class="di-icon">◉</div>
+        <div class="di-title">Rapport PDF structuré</div>
+        <div class="di-desc">Document professionnel remis sous 72h. Peut être présenté à des acheteurs, galeristes ou maisons de vente comme base de discussion.</div>
+      </div>
+      <div class="deliverable-item reveal">
+        <div class="di-icon">⟡</div>
+        <div class="di-title">Orientation laboratoire</div>
+        <div class="di-desc">Pour les pièces à fort potentiel, recommandation de certification GIA ou Gübelin si cela peut significativement augmenter la valeur.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFRES -->
+<section class="offres" id="offres">
+  <div class="offres-inner">
+    <div class="offres-header reveal">
+      <div class="section-eyebrow">Formules</div>
+      <h2 class="section-title">Trois niveaux d'engagement.<br><em>Un seul niveau d'exigence.</em></h2>
+    </div>
+    <div class="offres-grid">
+
+      <!-- Starter -->
+      <div class="offre-card reveal">
+        <div class="offre-tier">Formule I</div>
+        <div class="offre-name">Découverte</div>
+        <div class="offre-scope">Jusqu'à 5 pierres</div>
+        <div class="offre-divider"></div>
+        <div class="offre-price">350 <small>€</small></div>
+        <div class="offre-desc">Pour tester la démarche sur un premier lot. Idéal avant d'engager un audit complet de collection.</div>
+        <ul class="offre-includes">
+          <li>Identification gemmologique complète</li>
+          <li>Valorisation 3 scénarios par pierre</li>
+          <li>Fiche produit par pierre</li>
+          <li>Rapport PDF</li>
+          <li>Déplacement inclus (Paris intramuros)</li>
+        </ul>
+        <a href="#contact" class="offre-btn">Demander un rendez-vous</a>
+      </div>
+
+      <!-- Collection -->
+      <div class="offre-card featured reveal">
+        <div class="featured-tag">Le plus choisi</div>
+        <div class="offre-tier">Formule II</div>
+        <div class="offre-name">Collection</div>
+        <div class="offre-scope">Jusqu'à 20 pierres</div>
+        <div class="offre-divider"></div>
+        <div class="offre-price">990 <small>€</small></div>
+        <div class="offre-desc">L'audit complet pour un stock constitué. Stratégie de vente globale incluse, par canal et par priorité.</div>
+        <ul class="offre-includes">
+          <li>Tout ce qui est inclus dans Découverte</li>
+          <li>Stratégie de vente globale par canal</li>
+          <li>Priorisation du stock par potentiel</li>
+          <li>Recommandations de certification ciblées</li>
+          <li>Déplacement inclus (Île-de-France)</li>
+          <li>Échange de suivi à 30 jours</li>
+        </ul>
+        <a href="#contact" class="offre-btn">Demander un rendez-vous</a>
+      </div>
+
+      <!-- Premium -->
+      <div class="offre-card reveal">
+        <div class="offre-tier">Formule III</div>
+        <div class="offre-name">Intégrale</div>
+        <div class="offre-scope">Stock complet · Sur devis</div>
+        <div class="offre-divider"></div>
+        <div class="offre-price">2 500 <small>€ +</small></div>
+        <div class="offre-desc">Pour les collections importantes ou les mandats de vente. Honoraires fixes + commission sur ventes réalisées.</div>
+        <ul class="offre-includes">
+          <li>Tout ce qui est inclus dans Collection</li>
+          <li>Audit de stock complet sans limite</li>
+          <li>Accompagnement à la mise en vente</li>
+          <li>Gestion des relations laboratoires</li>
+          <li>Commission : 3% sur ventes réalisées</li>
+          <li>Suivi trimestriel du stock</li>
+        </ul>
+        <a href="#contact" class="offre-btn">Discutons de votre projet</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-header reveal">
+      <div class="section-eyebrow">Déroulement</div>
+      <h2 class="section-title" style="color:var(--creme);">De la prise de contact<br>au <em style="color:var(--or-clair)">rapport livré.</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">1</div>
+        <div class="step-title">Premier contact</div>
+        <div class="step-desc">Vous m'envoyez quelques photos de votre stock. J'évalue si un audit est pertinent et vous confirme la formule adaptée sous 24h.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">2</div>
+        <div class="step-title">Rendez-vous sur site</div>
+        <div class="step-desc">Je me déplace dans vos locaux avec mon matériel complet. L'analyse dure 2 à 4 heures selon la taille du lot. Votre stock ne quitte pas vos mains.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">3</div>
+        <div class="step-title">Rédaction du rapport</div>
+        <div class="step-desc">Dans les 48 à 72h suivant le rendez-vous, je rédige le rapport complet avec fiches produit et recommandations stratégiques.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">4</div>
+        <div class="step-title">Remise & échanges</div>
+        <div class="step-desc">Vous recevez le rapport PDF. Un échange de 30 minutes permet de passer en revue les points clés et répondre à vos questions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <div class="section-eyebrow">Questions fréquentes</div>
+      <h2 class="section-title">Ce que l'on me demande<br><em>le plus souvent.</em></h2>
+    </div>
+
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">Pouvez-vous certifier l'origine géographique d'une pierre ?</div>
+      <div class="faq-a">Non — et tout expert honnête vous dira la même chose. La certification d'origine géographique requiert des équipements de laboratoire très coûteux (spectroscopie LA-ICP-MS, entre autres) que seuls des instituts comme le GIA, le Gübelin ou le SSEF possèdent. Ce que je peux faire : identifier les caractéristiques gemmologiques qui orientent vers une origine probable, et vous recommander un envoi en laboratoire si cette certification est susceptible d'augmenter significativement la valeur de la pièce. La transparence sur ce point fait partie de ma démarche.</div>
+    </div>
+
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">Dois-je vous confier mon stock pour l'analyse ?</div>
+      <div class="faq-a">Non. Je me déplace systématiquement dans vos locaux avec mon matériel complet — loupe 10×, réfractomètre, polariscope, lampe UV et balance de précision. Votre stock reste entre vos mains pendant toute l'analyse, qui se déroule devant vous. Si des circonstances exceptionnelles nécessitaient un dépôt, un bon de dépôt détaillé avec photos serait établi et signé des deux parties avant tout mouvement de pièce.</div>
+    </div>
+
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">Dans quel délai recevrai-je le rapport ?</div>
+      <div class="faq-a">Le rapport complet est remis sous 48 à 72 heures ouvrées suivant le rendez-vous d'analyse. Pour les formules Découverte et Collection, ce délai est garanti. Pour la formule Intégrale portant sur des stocks importants, un planning est établi en amont avec des jalons intermédiaires. Le rapport est remis en format PDF haute qualité, directement utilisable pour vos négociations ou présentations client.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contact">
+  <div class="cta-inner">
+    <h2 class="cta-title reveal">Parlons de<br><em>votre collection.</em></h2>
+    <p class="cta-sub reveal">Envoyez-moi quelques photos de votre stock. Je vous réponds sous 24 heures avec une première évaluation et la formule adaptée à votre situation.</p>
+    <div class="cta-contact reveal">
+      <a href="mailto:tom.limpide@gmail.com" class="cta-email">tom.limpide@gmail.com</a>
+      <span class="cta-note">Réponse garantie sous 24 heures · Déplacement Paris & Île-de-France</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Limpide — Expertise Gemmologique</div>
+  <div class="footer-note">Paris · 2026 · Expertise indépendante</div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// FAQ toggle
+function toggleFaq(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+</script>
+
+</body>
+</html>
